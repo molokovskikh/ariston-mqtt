@@ -1,0 +1,14 @@
+[Unit]
+Description=Ariston Boiler MQTT Bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/default/ariston-mqtt
+ExecStart=/usr/bin/ariston-mqtt.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
